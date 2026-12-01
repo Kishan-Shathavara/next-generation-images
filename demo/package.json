@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build:css": "npx @tailwindcss/cli -i src/styles.css -o dist/admin.css --minify",
-    "build:js": "npx esbuild src/index.jsx --bundle --minify --outfile=dist/demo.js --jsx=transform --jsx-factory=wp.element.createElement --jsx-fragment=wp.element.Fragment",
+    "build:js": "npx esbuild src/index.jsx --bundle --minify --outfile=dist/demo.js --jsx=automatic",
     "build:static": "node -e \"const fs=require('fs'); fs.mkdirSync('dist',{recursive:true}); fs.copyFileSync('index.html','dist/index.html'); fs.copyFileSync('../assets/img/menu-icon.svg','dist/menu-icon.svg');\"",
     "build": "npm run build:static && npm run build:css && npm run build:js"
   },
