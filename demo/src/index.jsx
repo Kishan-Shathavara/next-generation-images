@@ -187,16 +187,8 @@ function ShowcaseApp() {
 
 						<div className="flex flex-wrap gap-3 mt-7">
 							<a
-								href={ACTIONS_URL}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 shadow-lg shadow-indigo-500/25 no-underline"
-							>
-								Get Latest Build ZIP
-							</a>
-							<a
 								href="#playground"
-								className="px-5 py-3 rounded-xl text-sm font-semibold text-slate-200 bg-white/10 hover:bg-white/15 border border-white/15 no-underline"
+								className="px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 shadow-lg shadow-indigo-500/25 no-underline"
 							>
 								Explore Interactive Features
 							</a>
