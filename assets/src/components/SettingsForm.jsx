@@ -1,5 +1,12 @@
 const { useState } = wp.element;
 
+function clampInt(raw, min, max, fallback = min) {
+	if (raw === '' || raw === null || raw === undefined) return min;
+	const num = Number.parseInt(raw, 10);
+	if (Number.isNaN(num)) return fallback;
+	return Math.max(min, Math.min(max, num));
+}
+
 export default function SettingsForm({ settings, capabilities, saving, isDirty = false, apiFetch, onChange, onSave }) {
 	const [preview, setPreview] = useState(null);
 	const [previewLoading, setPreviewLoading] = useState(false);
@@ -129,19 +136,21 @@ export default function SettingsForm({ settings, capabilities, saving, isDirty =
 						<input
 							id="ngi-quality-avif"
 							type="range"
-							min="1"
+							min="0"
 							max="100"
 							className="flex-1 accent-indigo-600"
 							value={settings.quality_avif ?? 65}
-							onChange={(e) => onChange({ ...settings, quality_avif: Number(e.target.value) })}
+							onChange={(e) => onChange({ ...settings, quality_avif: clampInt(e.target.value, 0, 100, 65) })}
 						/>
 						<input
 							type="number"
-							min="1"
+							min="0"
 							max="100"
+							step="1"
 							className="w-16 px-2 py-1.5 text-xs text-center border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
 							value={settings.quality_avif ?? 65}
-							onChange={(e) => onChange({ ...settings, quality_avif: Number(e.target.value) })}
+							onChange={(e) => onChange({ ...settings, quality_avif: clampInt(e.target.value, 0, 100, 65) })}
+							onBlur={(e) => onChange({ ...settings, quality_avif: clampInt(e.target.value, 0, 100, 65) })}
 						/>
 					</div>
 				</div>
@@ -154,19 +163,30 @@ export default function SettingsForm({ settings, capabilities, saving, isDirty =
 						<input
 							id="ngi-quality-webp"
 							type="range"
-							min="1"
+							min="0"
 							max="100"
 							className="flex-1 accent-indigo-600"
 							value={settings.quality_webp ?? settings.quality ?? 80}
-							onChange={(e) => onChange({ ...settings, quality_webp: Number(e.target.value), quality: Number(e.target.value) })}
+							onChange={(e) => {
+								const val = clampInt(e.target.value, 0, 100, 80);
+								onChange({ ...settings, quality_webp: val, quality: val });
+							}}
 						/>
 						<input
 							type="number"
-							min="1"
+							min="0"
 							max="100"
+							step="1"
 							className="w-16 px-2 py-1.5 text-xs text-center border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
 							value={settings.quality_webp ?? settings.quality ?? 80}
-							onChange={(e) => onChange({ ...settings, quality_webp: Number(e.target.value), quality: Number(e.target.value) })}
+							onChange={(e) => {
+								const val = clampInt(e.target.value, 0, 100, 80);
+								onChange({ ...settings, quality_webp: val, quality: val });
+							}}
+							onBlur={(e) => {
+								const val = clampInt(e.target.value, 0, 100, 80);
+								onChange({ ...settings, quality_webp: val, quality: val });
+							}}
 						/>
 					</div>
 				</div>
@@ -208,25 +228,31 @@ export default function SettingsForm({ settings, capabilities, saving, isDirty =
 
 				<div>
 					<label className="block text-xs font-semibold text-slate-800 mb-2">
-						Max Dimensions (px, 0 = original)
+						Max Dimensions (px, 0 = original, max 5000)
 					</label>
 					<div className="flex items-center gap-2">
 						<input
 							type="number"
 							min="0"
+							max="5000"
+							step="1"
 							placeholder="Max W"
 							className="flex-1 w-full px-2.5 py-1.5 text-xs text-center border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
 							value={settings.max_width ?? 0}
-							onChange={(e) => onChange({ ...settings, max_width: Number(e.target.value) })}
+							onChange={(e) => onChange({ ...settings, max_width: clampInt(e.target.value, 0, 5000, 0) })}
+							onBlur={(e) => onChange({ ...settings, max_width: clampInt(e.target.value, 0, 5000, 0) })}
 						/>
 						<span className="text-slate-400 text-xs font-bold">×</span>
 						<input
 							type="number"
 							min="0"
+							max="5000"
+							step="1"
 							placeholder="Max H"
 							className="flex-1 w-full px-2.5 py-1.5 text-xs text-center border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
 							value={settings.max_height ?? 0}
-							onChange={(e) => onChange({ ...settings, max_height: Number(e.target.value) })}
+							onChange={(e) => onChange({ ...settings, max_height: clampInt(e.target.value, 0, 5000, 0) })}
+							onBlur={(e) => onChange({ ...settings, max_height: clampInt(e.target.value, 0, 5000, 0) })}
 						/>
 					</div>
 				</div>
