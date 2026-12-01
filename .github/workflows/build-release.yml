@@ -65,3 +65,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: next-generation-images.zip
+          body: |
+            ### WordPress Installation
+            Download **`next-generation-images.zip`** from the Assets section below and upload it in WordPress Admin (**Plugins → Add New → Upload Plugin**).
+
+            > **Note:** Do not use GitHub's automatic `Source code (zip)` or `Source code (tar.gz)` archives — they do not contain the compiled CSS/JS assets.
