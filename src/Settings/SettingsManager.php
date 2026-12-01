@@ -103,8 +103,8 @@ class SettingsManager {
 			? (string) $input['loader_type']
 			: $defaults['loader_type'];
 
-		$quality_webp = max( 1, min( 100, (int) ( $input['quality_webp'] ?? $input['quality'] ?? $defaults['quality_webp'] ) ) );
-		$quality_avif = max( 1, min( 100, (int) ( $input['quality_avif'] ?? $defaults['quality_avif'] ) ) );
+		$quality_webp = max( 0, min( 100, (int) ( $input['quality_webp'] ?? $input['quality'] ?? $defaults['quality_webp'] ) ) );
+		$quality_avif = max( 0, min( 100, (int) ( $input['quality_avif'] ?? $defaults['quality_avif'] ) ) );
 
 		$sanitized = [
 			'enabled'               => array_key_exists( 'enabled', $input ) ? ! empty( $input['enabled'] ) : true,
@@ -113,8 +113,8 @@ class SettingsManager {
 			'quality'               => $quality_webp,
 			'quality_webp'          => $quality_webp,
 			'quality_avif'          => $quality_avif,
-			'max_width'             => max( 0, (int) ( $input['max_width'] ?? 0 ) ),
-			'max_height'            => max( 0, (int) ( $input['max_height'] ?? 0 ) ),
+			'max_width'             => max( 0, min( 5000, (int) ( $input['max_width'] ?? 0 ) ) ),
+			'max_height'            => max( 0, min( 5000, (int) ( $input['max_height'] ?? 0 ) ) ),
 			'loader_type'           => $loader,
 			'enable_picture'        => ! empty( $input['enable_picture'] ),
 			'supported_extensions'  => $extensions ?: $defaults['supported_extensions'],
