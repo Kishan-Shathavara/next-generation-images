@@ -164,7 +164,7 @@ function ShowcaseApp() {
 							rel="noopener noreferrer"
 							className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 shadow-sm no-underline"
 						>
-							Download ZIP
+							Download
 						</a>
 					</div>
 				</div>
@@ -331,11 +331,10 @@ function ShowcaseApp() {
 							<div className="flex items-center justify-between px-3 py-2.5 bg-gradient-to-br from-slate-900 to-indigo-950 text-xs text-slate-300">
 								<span>Original: <strong className="text-white">1.0 MB</strong></span>
 								<span
-									className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-										cardOptimized
+									className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${cardOptimized
 											? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35'
 											: 'bg-amber-500/20 text-amber-300 border-amber-500/35'
-									}`}
+										}`}
 								>
 									{cardOptimized ? 'Optimized' : 'Pending'}
 								</span>
@@ -392,11 +391,10 @@ function ShowcaseApp() {
 									type="button"
 									disabled={cardBusy}
 									onClick={simulateOptimize}
-									className={`w-full py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer border-0 ${
-										cardOptimized
+									className={`w-full py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer border-0 ${cardOptimized
 											? 'bg-slate-100 text-slate-900 border border-slate-300 hover:bg-slate-200'
 											: 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white hover:from-indigo-700 hover:to-violet-700'
-									}`}
+										}`}
 								>
 									{cardBusy ? 'Optimizing...' : cardOptimized ? 'Reconvert' : 'Optimize Now'}
 								</button>
@@ -420,11 +418,10 @@ function ShowcaseApp() {
 								key={mode.id}
 								type="button"
 								onClick={() => setActiveMode(mode.id)}
-								className={`px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer border transition-colors ${
-									activeMode === mode.id
+								className={`px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer border transition-colors ${activeMode === mode.id
 										? 'bg-indigo-600 border-indigo-600 text-white'
 										: 'bg-slate-50 border-slate-200 text-slate-700 hover:border-indigo-400'
-								}`}
+									}`}
 							>
 								{mode.name}
 							</button>
@@ -447,9 +444,9 @@ function ShowcaseApp() {
 			</main>
 
 			<footer className="border-t border-slate-200 bg-white py-6 px-4 sm:px-6 text-center text-xs text-slate-500">
-				Next Generation Images · GPL-2.0-or-later ·{' '}
+				Next Generation Images · By Kishan Shathavara ·{' '}
 				<a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold no-underline">
-					GitHub Repository
+					GitHub
 				</a>
 			</footer>
 		</div>
