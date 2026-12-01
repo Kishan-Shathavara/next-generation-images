@@ -1,0 +1,15 @@
+{
+  "name": "next-generation-images",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i assets/src/styles.css -o assets/build/admin.css --minify",
+    "build:js": "npx esbuild assets/src/index.jsx --bundle --minify --outfile=assets/build/admin.js --jsx=transform --jsx-factory=wp.element.createElement --jsx-fragment=wp.element.Fragment",
+    "build": "npm run build:css && npm run build:js"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  }
+}

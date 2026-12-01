@@ -1,0 +1,67 @@
+name: Build & Release Plugin ZIP
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, exif
+
+      - name: Lint PHP files
+        run: |
+          find . -path ./node_modules -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Run UAT tests
+        run: php tests/run-tests.php
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install dependencies & build assets
+        run: |
+          npm install
+          npm run build
+
+      - name: Package WordPress plugin ZIP
+        run: |
+          STAGE_DIR="_stage/next-generation-images"
+          mkdir -p "$STAGE_DIR/assets/build" "$STAGE_DIR/assets/img"
+          cp next-generation-images.php uninstall.php "$STAGE_DIR/"
+          cp -r src includes "$STAGE_DIR/"
+          cp assets/build/admin.js assets/build/admin.css "$STAGE_DIR/assets/build/"
+          cp assets/img/menu-icon.svg "$STAGE_DIR/assets/img/"
+          (cd _stage && zip -r ../next-generation-images.zip next-generation-images)
+          rm -rf _stage
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: next-generation-images-zip
+          path: next-generation-images.zip
+
+      - name: Create GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: next-generation-images.zip
