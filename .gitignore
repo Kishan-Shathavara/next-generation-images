@@ -1,0 +1,14 @@
+# Dependencies & build artifacts
+node_modules/
+assets/build/
+npm-debug.log*
+
+# Packaging & archives
+*.zip
+_stage/
+_ngi-stage/
+
+# Local planning & OS files
+.planning/
+.DS_Store
+Thumbs.db

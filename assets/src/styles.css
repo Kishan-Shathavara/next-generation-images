@@ -1,0 +1,25 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@source "../src";
+
+#ngi-react-root {
+	@import "tailwindcss/utilities.css";
+}
+
+#ngi-react-root *,
+#ngi-react-root *::before,
+#ngi-react-root *::after {
+	box-sizing: border-box;
+}
+
+@keyframes ngi-shimmer {
+	0% { background-position: 200% 0; }
+	100% { background-position: -200% 0; }
+}
+
+#ngi-react-root .ngi-progress-shimmer {
+	background-image: linear-gradient(90deg, #4f46e5 0%, #a78bfa 50%, #4f46e5 100%);
+	background-size: 200% 100%;
+	animation: ngi-shimmer 1.5s linear infinite;
+}
