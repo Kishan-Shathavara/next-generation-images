@@ -15,10 +15,22 @@ permissions:
 jobs:
   build-and-package:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+
+      - name: Resolve plugin version
+        id: meta
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION=$(grep -m1 -E '^\s*\*\s*Version:' next-generation-images.php | sed -E 's/.*Version:\s*([0-9]+\.[0-9]+\.[0-9]+).*/\1/')
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Setup PHP 8.3
         uses: shivammathur/setup-php@v2
@@ -45,28 +57,33 @@ jobs:
 
       - name: Package WordPress plugin ZIP
         run: |
+          VERSION="${{ steps.meta.outputs.version }}"
+          ZIP_NAME="next-generation-images-${VERSION}.zip"
           STAGE_DIR="_stage/next-generation-images"
           mkdir -p "$STAGE_DIR/assets/build" "$STAGE_DIR/assets/img"
           cp next-generation-images.php uninstall.php "$STAGE_DIR/"
           cp -r src includes "$STAGE_DIR/"
           cp assets/build/admin.js assets/build/admin.css "$STAGE_DIR/assets/build/"
           cp assets/img/menu-icon.svg "$STAGE_DIR/assets/img/"
-          (cd _stage && zip -r ../next-generation-images.zip next-generation-images)
+          (cd _stage && zip -r "../${ZIP_NAME}" next-generation-images)
           rm -rf _stage
 
-      - name: Upload ZIP artifact
+      - name: Upload ZIP artifact (unwrapped, no double zip)
         uses: actions/upload-artifact@v7
         with:
-          name: next-generation-images-zip
-          path: next-generation-images.zip
+          name: next-generation-images-${{ steps.meta.outputs.version }}.zip
+          path: next-generation-images-${{ steps.meta.outputs.version }}.zip
+          archive: false
 
       - name: Create GitHub Release on tag
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: next-generation-images.zip
+          name: Next Generation Images v${{ steps.meta.outputs.version }}
+          files: next-generation-images-${{ steps.meta.outputs.version }}.zip
           body: |
-            ### WordPress Installation
-            Download **`next-generation-images.zip`** from the Assets section below and upload it in WordPress Admin (**Plugins → Add New → Upload Plugin**).
+            ## Installation
 
-            > **Note:** Do not use GitHub's automatic `Source code (zip)` or `Source code (tar.gz)` archives — they do not contain the compiled CSS/JS assets.
+            1. Download **`next-generation-images-${{ steps.meta.outputs.version }}.zip`** from the Assets below.
+            2. In WordPress Admin, navigate to **Plugins → Add New Plugin → Upload Plugin**.
+            3. Choose the `.zip` file, click **Install Now**, and activate **Next Generation Images**.
