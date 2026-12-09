@@ -8,7 +8,8 @@
  * Text Domain: next-generation-images
  * Network: true
  * Author:Kishan Shathavara
- * Plugin URI: https://23digital.com.au
+ * Author URI: https://github.com/Kishan-Shathavara
+ * Plugin URI: https://kishan-shathavara.github.io/next-generation-images/
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * 
