@@ -4,6 +4,19 @@
 
 ---
 
+## Screenshots
+
+### Plugin Settings & Bulk Optimization Dashboard
+![Next Generation Images Settings Dashboard](docs/screenshots/settings-dashboard.png)
+
+### Media Library Attachment Details (PNG — AVIF & WebP + Used In)
+![Attachment Details PNG](docs/screenshots/attachment-png.png)
+
+### Media Library Attachment Details (Animated GIF — WebP + Used In)
+![Attachment Details GIF](docs/screenshots/attachment-gif.png)
+
+---
+
 ## Features
 
 ### Image Conversion
