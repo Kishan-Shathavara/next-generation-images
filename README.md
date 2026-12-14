@@ -1,6 +1,9 @@
 # Next Generation Images
 
+🌐 **Live Feature Showcase**: https://kishan-shathavara.github.io/next-generation-images/
+
 **Next Generation Images** (`next-generation-images`) is a standalone, 100% local WordPress plugin that converts images to **AVIF** and **WebP** using PHP **GD** or **Imagick** and serves them automatically to supporting browsers — with zero external APIs, zero licensing, and zero upsells.
+
 
 ---
 

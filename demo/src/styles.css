@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @source ".";
 
+html {
+	scroll-behavior: smooth;
+}
+
 #ngi-react-root *,
 #ngi-react-root *::before,
 #ngi-react-root *::after {

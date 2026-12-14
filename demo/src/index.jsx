@@ -251,7 +251,7 @@ function ShowcaseApp() {
 				</section>
 
 				{/* Interactive Playground: Quality Preview + Attachment Details */}
-				<section id="playground" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+				<section id="playground" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 					{/* Live Quality Comparison */}
 					<div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
 						<h2 className="text-lg font-bold text-slate-900 m-0">
